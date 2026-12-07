@@ -1,0 +1,67 @@
+--- a/bunker_build_src/bunker_base/src/bunker_base_ros.cpp
++++ b/bunker_build_src/bunker_base/src/bunker_base_ros.cpp
+@@ -25,6 +25,7 @@
+   this->declare_parameter("simulated_robot", rclcpp::ParameterValue(false));
+   this->declare_parameter("control_rate", rclcpp::ParameterValue(50));
+
++  this->declare_parameter("read_only", rclcpp::ParameterValue(false));
+   LoadParameters();
+ }
+
+@@ -38,6 +39,8 @@
+   this->get_parameter_or<bool>("is_bunker_mini", is_bunker_mini_, false);
+   this->get_parameter_or<bool>("simulated_robot", simulated_robot_, false);
+   this->get_parameter_or<int>("control_rate", sim_control_rate_, 50);
++
++  this->get_parameter_or<bool>("read_only", read_only_, false);
+
+   std::cout << "Loading parameters: " << std::endl;
+   std::cout << "- port name: " << port_name_ << std::endl;
+@@ -101,7 +104,7 @@
+   // connect to robot and setup ROS subscription
+   if (port_name_.find("can") != std::string::npos) {
+     if (robot_->Connect(port_name_)) {
+-      robot_->EnableCommandedMode();
++      if (!read_only_) robot_->EnableCommandedMode();
+       std::cout << "Using CAN bus to talk with the robot" << std::endl;
+     } else {
+       std::cout << "Failed to connect to the robot CAN bus" << std::endl;
+@@ -114,7 +117,7 @@
+   }
+
+   // publish robot state at 50Hz while listening to twist commands
+-  messenger->SetupSubscription();
++  messenger->SetupSubscription(!read_only_);
+   keep_running_ = true;
+   rclcpp::Rate rate(50);
+   while (keep_running_) {
+--- a/bunker_build_src/bunker_base/include/bunker_base/bunker_base_ros.hpp
++++ b/bunker_build_src/bunker_base/include/bunker_base/bunker_base_ros.hpp
+@@ -35,6 +35,7 @@
+   bool is_bunker_mini_ = false;
+   // bool is_omni_wheel_ = false;
+
++  bool read_only_ = false;
+   bool simulated_robot_ = false;
+   int sim_control_rate_ = 50;
+
+--- a/bunker_build_src/bunker_base/include/bunker_base/bunker_messenger.hpp
++++ b/bunker_build_src/bunker_base/include/bunker_base/bunker_messenger.hpp
+@@ -42,7 +42,7 @@
+     sim_control_rate_ = loop_rate;
+   }
+
+-  void SetupSubscription() {
++  void SetupSubscription(bool enable_control = true) {
+     // odometry publisher
+     odom_pub_ =
+         node_->create_publisher<nav_msgs::msg::Odometry>(odom_topic_name_, 50);
+@@ -51,7 +51,7 @@
+     rc_status_pub_ = node_->create_publisher<bunker_msgs::msg::BunkerRCState>(
+         "/bunker_rc_state",10);
+     // cmd subscriber
+-    motion_cmd_sub_ = node_->create_subscription<geometry_msgs::msg::Twist>(
++    if (enable_control) motion_cmd_sub_ = node_->create_subscription<geometry_msgs::msg::Twist>(
+         "/cmd_vel", 5,
+         std::bind(&BunkerMessenger::TwistCmdCallback, this,
+                   std::placeholders::_1));

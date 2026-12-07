@@ -1,0 +1,97 @@
+{
+  "usb_protocol": "dual_a6_aa55",
+  "mapping_mode": "manual",
+  "navigation_planner": "astar2d",
+  "physical_parameters_confirmed": false,
+  "map_path": "../maps/workshop.pcd",
+  "wheel_profile": "../navigation/src/navigation/wheeled_nav/config/wheeled_hybrid_competition.yaml",
+  "unload_arrival_command": 36,
+  "arm": {
+    "home_pose": null,
+    "motion_precision_mm": null,
+    "tool_offset_mm": null,
+    "sdk_lib_path": ""
+  },
+  "camera": {
+    "driver_command": [
+      "ros2",
+      "launch",
+      "go2_camera_bridge",
+      "hikvision_aruco.launch.py"
+    ],
+    "image_topic": "/hikvision_camera/image_raw",
+    "camera_info_topic": "/hikvision_camera/camera_info",
+    "optical_frame": "hikvision_camera_optical_frame",
+    "base_from_camera_xyzrpy": null,
+    "image_width": 540,
+    "image_height": 720,
+    "frame_rate_fps": 25,
+    "frame_rate_confirmed": false
+  },
+  "docking": {
+    "position_tolerance_m": null,
+    "yaw_tolerance_rad": null,
+    "max_speed_m_s": null,
+    "max_yaw_rate_rad_s": null,
+    "position_gain": null,
+    "heading_gain": null,
+    "final_yaw_gain": null,
+    "observation_max_age_s": null,
+    "max_reprojection_error_px": null,
+    "settle_time_s": null,
+    "stationary_linear_m_s": null,
+    "stationary_angular_rad_s": null,
+    "observation_timeout_s": null,
+    "collision_horizon_s": null,
+    "pose_ambiguity_margin_px": null,
+    "allow_reverse": true
+  },
+  "stations": {
+    "pickup": {
+      "approach_map_xyyaw": null,
+      "docking_method": "fixed_marker_model"
+    },
+    "dropoff": {
+      "approach_map_xyyaw": null,
+      "docking_method": "navigation_then_known_first",
+      "placement": {
+        "max_layers": 2,
+        "first_layer_mode": "navigation_only",
+        "region_boundary_map_xy_m": null,
+        "assembly_method": "four_corner_insertion",
+        "after_two_layers": null,
+        "descent_stop_policy": "two_stage_0x34_with_gripper_rack_reset_between_stages",
+        "first_descent_mm": 62.0,
+        "first_descent_distance_confirmed": false,
+        "reset_complete_signal": 10,
+        "gripper_rack_reset_control": "jetson_0x22_then_0x32",
+        "arm_descent_policy": "follow_preseat_then_home_before_gripper_rack_reset",
+        "lift_down_stage_encoding": {
+          "first_layer_to_base": 0,
+          "second_layer_preseat": 1,
+          "second_layer_to_base": 2
+        },
+        "pre_descent_alignment": "none",
+        "unload_start_condition": "vehicle_docked_and_stationary_then_rm_0x04",
+        "second_layer_vehicle_reference": "preconfigured_first_workpiece_fixed_ids"
+      }
+    }
+  },
+  "navigation_envelope": {
+    "loaded_outline_xy_m": null,
+    "clearance_margin_m": null
+  },
+  "rm_firmware": {
+    "lift_pulse_frequency_hz": null
+  },
+  "rm": {
+    "lift_position_tolerance_mm": 0.5
+  },
+  "usb_port": "auto",
+  "marker_search": {
+    "yaw_rate_rad_s": null,
+    "timeout_s": null,
+    "max_rotation_rad": null
+  },
+  "fixed_marker_map_path": "fixed_marker_map.json"
+}

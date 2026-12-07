@@ -1,0 +1,40 @@
+# 迁移索引。所有文件路径相对本文件；导出后无需旧机器的用户名/目录。
+# control_protocol: stm32_a6 (旧STM32串口) 或 bunker_can (AgileX BUNKER MINI CAN总线)。
+# 相机默认Linux UVC/V4L2（节点历史名hikvision，兼容实际支持该分辨率的UVC设备）。
+format_version: 1
+robot_name: new_chassis
+control_protocol: bunker_can
+ros_domain_id: 0
+# STM32 A6 模式使用 serial_port/serial_baud；BUNKER 模式使用 bunker 段。
+serial_port: null
+serial_baud: null
+# RM 机构在 BUNKER 模式下使用独立串口（底盘不再共用同一串口）。
+rm_serial_port: null
+rm_serial_baud: 115200
+# BUNKER CAN 总线配置 — CAN接口和速度限制待实测确认。
+bunker:
+  can_interface: can0
+  cmd_vel_topic: /cmd_vel
+  odom_topic: /odom
+  max_linear_x: null     # m/s — 待 BUNKER MINI 实测确认
+  max_angular_z: null     # rad/s — 待实测确认
+  command_timeout_s: 0.25
+lidar_interface: null
+host_cidr: null
+camera_device: null
+camera_fps: null
+camera_read_timeout_ms: null
+camera_frame_max_age_s: null
+camera_calibration_confirmed: false
+config:
+  chassis: chassis.yaml
+  lidar: lidar.yaml
+  lio: lidar_imu.yaml
+  camera: calibration/camera.yaml
+  board: calibration/board.yaml
+  extrinsics: extrinsics.yaml
+  survey: survey.yaml
+  field_markers: field_markers.yaml
+  workpiece_markers: workpiece_markers.yaml
+  truss: truss_alignment.yaml
+  integration: integration.yaml

@@ -1,0 +1,10 @@
+# FAST-Calib 专用板，单位m；固定字典 DICT_6X6_250，左上/右上/左下/右下ID=1/2/3/4。
+# marker_size=黑色码边长；circle_radius=孔半径。
+# delta_width_qr_center / delta_height_qr_center 是左右/上下码中心间距的一半！
+# delta_width_circles / delta_height_circles 是左右/上下孔中心的完整间距。
+marker_size: null
+circle_radius: null
+delta_width_qr_center: null
+delta_height_qr_center: null
+delta_width_circles: null
+delta_height_circles: null

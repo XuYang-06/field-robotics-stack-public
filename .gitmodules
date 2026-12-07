@@ -1,0 +1,6 @@
+[submodule "navigation"]
+	path = navigation
+	url = ../field-robot-navigation-public.git
+[submodule "vision_alignment"]
+	path = vision_alignment
+	url = ../fiducial-docking.git

@@ -1,0 +1,59 @@
+# first/second为两件工件；字典、ID范围、黑码边长、白边和码间距均可配置。
+# model_from_code_xyzrpy = T_model_code，单位m/rad；可配置在不同平面的码。
+# stop_distance_cm沿用原程序单位cm，其余长度均为m。
+format_version: 2
+image_filter:
+  ignore_top_rows: null
+workpieces:
+  first:
+    geometry_confirmed: false
+    aruco_dictionary: DICT_4X4_50
+    allowed_marker_id_range:
+    - 0
+    - 31
+    required_visible_codes: 1
+    stop_distance_cm: null
+    front_reference_xyzrpy: null
+    codes:
+    - position_name: front_left
+      marker_id: null
+      edge_m: null
+      white_margin_m: null
+      model_from_code_xyzrpy: null
+    - position_name: front_right
+      marker_id: null
+      edge_m: null
+      white_margin_m: null
+      model_from_code_xyzrpy: null
+    spacing_checks:
+    - positions:
+      - front_left
+      - front_right
+      center_distance_m: null
+      tolerance_m: 0.005
+  second:
+    geometry_confirmed: false
+    aruco_dictionary: DICT_4X4_50
+    allowed_marker_id_range:
+    - 0
+    - 31
+    required_visible_codes: 1
+    stop_distance_cm: null
+    front_reference_xyzrpy: null
+    codes:
+    - position_name: front_left
+      marker_id: null
+      edge_m: null
+      white_margin_m: null
+      model_from_code_xyzrpy: null
+    - position_name: front_right
+      marker_id: null
+      edge_m: null
+      white_margin_m: null
+      model_from_code_xyzrpy: null
+    spacing_checks:
+    - positions:
+      - front_left
+      - front_right
+      center_distance_m: null
+      tolerance_m: 0.005

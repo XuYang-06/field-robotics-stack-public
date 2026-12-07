@@ -1,0 +1,34 @@
+arena:
+  bounds:
+  - 0.0
+  - 0.0
+  - 12.0
+  - 8.0
+  start_body_xyyaw: null
+  start_support_radius: null
+assignment:
+  robot_id: wheel_1
+  bounds: null
+survey:
+  lane_spacing: 3.0
+  boundary_inset: 1.0
+  waypoint_spacing: 1.5
+  frontier_step: 3.0
+  goal_tolerance: 0.4
+  goal_timeout: 60.0
+  blocked_timeout: 5.0
+  retry_cooldown: 30.0
+  target_coverage: 0.99
+  coverage_resolution: 0.5
+terrain:
+  resolution: 0.1
+  max_range: 6.0
+  ground_band: 0.08
+  step_height: 0.1
+  drop_height: 0.12
+  roughness: 0.1
+  max_slope: 0.35
+  robot_height: null
+  ground_confirmations: 3
+  support_radius: null
+  update_period: 0.5

@@ -1,0 +1,14 @@
+d435i_realsense_driver:
+  ros__parameters:
+    serial_number: ""
+    color_width: 1920
+    color_height: 1080
+    color_fps: 8
+    enable_depth: false
+    align_depth: false
+    color_image_topic: /d435i/color/image_raw
+    color_camera_info_topic: /d435i/color/camera_info
+    color_optical_frame: d435i_color_optical_frame
+    # 使用主机ROS接收时刻，避免把设备开机计时误当成里程计的绝对时间。
+    use_hardware_timestamp: false
+    reconnect_interval_sec: 3.0

@@ -1,0 +1,9 @@
+# Jetson 侧运行依赖（Z1 SDK 需另装，见 README 第 6 节）
+pyserial>=3.5
+numpy
+# Terrain evidence and autonomous survey use scipy.ndimage.
+scipy
+PyYAML>=5.3
+# ArUco frontend requires the contrib aruco module plus planar PnP support.
+# ROS2 itself and the Hikvision camera driver are installed separately.
+opencv-contrib-python-headless>=4.5.4,<4.11

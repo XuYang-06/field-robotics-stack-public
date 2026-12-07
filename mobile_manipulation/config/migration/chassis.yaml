@@ -1,0 +1,53 @@
+# 长度 m，角度 rad，速度 m/s 和 rad/s。null 是待测，不是零。
+# sensor_offset_x/y = 雷达参考点相对底盘旋转中心，+X前、+Y左。
+# mid360_roll/pitch/yaw = 原始雷达至对齐参考系的旋转；mid360_xyz保持零以避免重复位移。
+# robot_ground_offset = 雷达参考高度；自体表面掩膜禁止复用旧车辆文件。
+wheeled_base:
+  motion_mode: commissioned
+  base_length: null
+  base_width: null
+  footprint_margin: 0.03
+  planning_radius_override: null
+  sensor_offset_x: null
+  sensor_offset_y: null
+  robot_ground_offset: null
+  self_filter_enabled: false
+  self_filter_body_z_min: null
+  self_filter_body_z_max: null
+  self_filter_margin_xy: 0.0
+  self_filter_surface_path: ''
+  mid360_roll: null
+  mid360_pitch: null
+  mid360_yaw: null
+  mid360_x: 0.0
+  mid360_y: 0.0
+  mid360_z: 0.0
+  raw_min_rel_z: -0.81
+  raw_max_rel_z: 0.65
+  raw_min_range: 0.12
+  terrain_min_rel_z: -1.0
+  terrain_max_rel_z: 0.8
+  ground_height_tolerance: 0.08
+  max_step_height: 0.04
+  max_slope: 0.35
+  free_height: 0.04
+  obstacle_height: 0.1
+  obstacle_max_height: 1.5
+  max_speed: null
+  max_yaw_rate: null
+  reported_base_max_speed: null
+  grid_half_width: 8.0
+  control_lookahead: 1.0
+  route_check_horizon: 1.0
+  raw_forward_max_x: 3.0
+  raw_guard_radius: 3.0
+  max_linear_acceleration: null
+  max_yaw_acceleration: null
+  # bridge_calibration 仅用于 STM32 A6 模式。BUNKER CAN 模式不使用原始量映射。
+  # 保留结构以兼容旧配置；bunker_can 模式下该段可为 null 或省略。
+  bridge_calibration: null
+  can_spin_in_place: true    # BUNKER MINI 履带底盘可原地转向
+  geometry_confirmed: false
+  calibration_confirmed: false   # 底盘速度标定待实测
+  # stm32_watchdog_confirmed 仅 A6 模式需要；BUNKER 有自身失联停车机制。
+  stm32_watchdog_confirmed: null

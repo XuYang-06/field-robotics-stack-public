@@ -1,0 +1,4 @@
+# T_base_camera_optical：[x,y,z,roll,pitch,yaw]，m/rad。p_base=T*p_camera_optical。
+# 相机optical：+X右、+Y下、+Z前；车体：+X前、+Y左、+Z上。
+# 此处导出到搬运视觉、桁架预览；任务一视觉修正尚未实现，只保存相同标定记录。
+base_from_camera_xyzrpy: null

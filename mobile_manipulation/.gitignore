@@ -1,0 +1,10 @@
+__pycache__/
+.DS_Store
+*.py[cod]
+.validation_deps/
+.cad_validation_deps/
+runtime/
+navigation/.deps/
+navigation/build*/
+navigation/install*/
+navigation/log*/

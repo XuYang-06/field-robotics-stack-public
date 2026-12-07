@@ -1,0 +1,34 @@
+# MID360 原生驱动配置；导出工具转换成驱动要求的 JSON。
+# 型号键 Mid360s/MID360 按实物选择。驱动外参保持零，旋转/位置在 chassis.yaml 中设置。
+# MID360 光学内参由厂家固件处理，本项目没有可覆盖的光学内参字段。
+lidar_summary_info:
+  lidar_type: 8
+Mid360s:
+  lidar_net_info:
+    cmd_data_port: 56100
+    push_msg_port: 56200
+    point_data_port: 56300
+    imu_data_port: 56400
+    log_data_port: 56500
+  host_net_info:
+    cmd_data_ip: null
+    cmd_data_port: 56101
+    push_msg_ip: null
+    push_msg_port: 56201
+    point_data_ip: null
+    point_data_port: 56301
+    imu_data_ip: null
+    imu_data_port: 56401
+    log_data_ip: ''
+    log_data_port: 56501
+lidar_configs:
+- ip: null
+  pcl_data_type: 1
+  pattern_mode: 0
+  extrinsic_parameter:
+    roll: 0.0
+    pitch: 0.0
+    yaw: 0.0
+    x: 0
+    y: 0
+    z: 0

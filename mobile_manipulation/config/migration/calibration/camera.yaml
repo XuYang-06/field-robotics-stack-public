@@ -1,0 +1,55 @@
+image_width: null
+image_height: null
+camera_name: uncalibrated
+camera_matrix:
+  rows: 3
+  cols: 3
+  data:
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+distortion_model: plumb_bob
+distortion_coefficients:
+  rows: 1
+  cols: 5
+  data:
+  - null
+  - null
+  - null
+  - null
+  - null
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data:
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+projection_matrix:
+  rows: 3
+  cols: 4
+  data:
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null
+  - null

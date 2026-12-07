@@ -1,0 +1,15 @@
+# 独立桁架停车预览参数；外参会由 extrinsics.yaml 统一写入。
+# marker_xyzrpy 的键为实际ID，值为T_model_marker；码间距由中心xyz确定。
+# 当前预览模块只支持同边长码；不同边长使用workpiece_markers的正式取放视觉。
+dictionary: DICT_4X4_50
+marker_size: null
+clearance: 0.1
+front_extent: null
+body_from_camera_xyzrpy: null
+marker_xyzrpy:
+  2: null
+  3: null
+  6: null
+  10: null
+max_reprojection_error: 2.0
+observation_timeout: 0.4
